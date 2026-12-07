@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What's For Dinner</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div class="brand-text">
+          <h1>What's For Dinner</h1>
+          <p>Your daily meal inspiration</p>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="saved-list-btn" title="Saved Recipes">
+          <i class="fa-solid fa-bookmark"></i>
+        </button>
+        <button class="icon-btn" id="refresh-recipe-btn" title="Another Recipe">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+        </button>
+        <button class="icon-btn" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <div class="avatar">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="User Profile">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Card -->
+  <main class="main-wrapper">
+    <article class="recipe-card">
+
+      <!-- Left Side: Recipe Image & Floating Badges -->
+      <div class="recipe-media">
+        <img id="recipe-img" src="https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=900&q=85" alt="Vegetable Curry">
+
+        <!-- Rating Badge -->
+        <div class="rating-badge">
+          <i class="fa-solid fa-star"></i>
+          <span class="rating-score" id="recipe-rating">4.6</span>
+          <span class="rating-count" id="recipe-reviews">(289 reviews)</span>
+        </div>
+
+        <!-- Bottom Info Stats Card -->
+        <div class="stats-overlay">
+          <div class="stat-item">
+            <i class="fa-solid fa-clock stat-icon orange"></i>
+            <span class="stat-label">Prep Time</span>
+            <strong class="stat-value" id="prep-time">20 min</strong>
+          </div>
+          <div class="stat-item">
+            <i class="fa-solid fa-fire-burner stat-icon red"></i>
+            <span class="stat-label">Cook Time</span>
+            <strong class="stat-value" id="cook-time">30 min</strong>
+          </div>
+          <div class="stat-item">
+            <i class="fa-solid fa-users stat-icon blue"></i>
+            <span class="stat-label">Servings</span>
+            <strong class="stat-value" id="servings">4 people</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Details & Tabs -->
+      <div class="recipe-content">
+
+        <!-- Header Row: Tags + Action Buttons -->
+        <div class="content-header">
+          <div class="tags" id="recipe-tags">
+            <span class="tag tag-green">Easy</span>
+            <span class="tag tag-blue">Asian</span>
+          </div>
+          <div class="card-actions">
+            <button class="action-square-btn" id="bookmark-btn" title="Save Recipe">
+              <i class="fa-solid fa-bookmark"></i>
+            </button>
+            <button class="action-square-btn" id="share-btn" title="Share Recipe">
+              <i class="fa-solid fa-share-nodes"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Title & Subtitle -->
+        <h2 class="recipe-title" id="recipe-title">Vegetable Curry</h2>
+        <p class="recipe-subtitle" id="recipe-subtitle">Hearty vegetarian curry with coconut milk</p>
+
+        <!-- Warning Alert Box -->
+        <div class="alert-box" id="prep-alert">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <div class="alert-text">
+            <strong>Extended Preparation Time</strong>
+            <span>This recipe requires more than 45 minutes to prepare. Plan accordingly!</span>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-nav">
+          <button class="tab-btn active" data-tab="ingredients">
+            <i class="fa-solid fa-list-check"></i> Ingredients
+          </button>
+          <button class="tab-btn" data-tab="instructions">
+            <i class="fa-solid fa-book-open"></i> Instructions
+          </button>
+          <button class="tab-btn" data-tab="nutrition">
+            <i class="fa-solid fa-chart-pie"></i> Nutrition
+          </button>
+          <button class="tab-btn" data-tab="tips">
+            <i class="fa-solid fa-lightbulb"></i> Chef's Tips
+          </button>
+        </div>
+
+        <!-- Tab Panels Container -->
+        <div class="tab-content-area" id="tab-content">
+          <!-- Content injected dynamically by script.js -->
+        </div>
+
+        <!-- Fixed Bottom Button Area -->
+        <div class="card-footer">
+          <button class="try-btn" id="try-another-btn">
+            <i class="fa-solid fa-arrows-rotate"></i> Try Another Recipe
+          </button>
+        </div>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
